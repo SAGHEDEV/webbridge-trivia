@@ -25,7 +25,15 @@ export const QuizCard = ({
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
   const [isAnswered, setIsAnswered] = useState(false);
   const [timeRemaining, setTimeRemaining] = useState(question.timeLimit);
-  const [startTime] = useState(Date.now());
+  const [startTime, setStartTime] = useState(Date.now());
+
+  // Reset timer when question changes
+  useEffect(() => {
+    setTimeRemaining(question.timeLimit);
+    setSelectedAnswer(null);
+    setIsAnswered(false);
+    setStartTime(Date.now());
+  }, [question.id]);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -42,7 +50,7 @@ export const QuizCard = ({
     }, 1000);
 
     return () => clearInterval(timer);
-  }, [isAnswered]);
+  }, [isAnswered, question.id]);
 
   const handleTimeUp = () => {
     setIsAnswered(true);

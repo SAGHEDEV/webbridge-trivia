@@ -1,73 +1,188 @@
-# Welcome to your Lovable project
+# Quiz Master - Dynamic Quiz Game
 
-## Project info
+A beautiful, interactive quiz game built with React, TypeScript, and Tailwind CSS. Test your knowledge across various topics with timed questions, instant feedback, and a competitive leaderboard!
 
-**URL**: https://lovable.dev/projects/c9f94c7b-0696-4c3b-b571-6a7697a61560
+## 🎮 Features
 
-## How can I edit this code?
+- **Dynamic Question Loading**: Questions loaded from JSON file (easily expandable to API)
+- **Timed Challenges**: Each question has a countdown timer with visual indicators
+- **Instant Feedback**: Immediate visual feedback for correct/incorrect answers
+- **Score Tracking**: Real-time score calculation and display
+- **Leaderboard System**: Save your scores and compete with others (localStorage-based)
+- **Beautiful Animations**: Smooth transitions, confetti effects, and interactive UI
+- **Responsive Design**: Works perfectly on desktop, tablet, and mobile devices
+- **Multiple Categories**: Questions span Geography, Science, Art, History, Mathematics, and Literature
 
-There are several ways of editing your application.
+## 🚀 How to Play
 
-**Use Lovable**
+1. **Start the Game**: Click "Start Quiz" on the welcome screen
+2. **Answer Questions**: Select your answer from the multiple-choice options
+3. **Beat the Clock**: Answer before the timer runs out (15-20 seconds per question)
+4. **Get Feedback**: Instantly see if your answer was correct or incorrect
+5. **View Your Score**: After completing all questions, see your total score and accuracy
+6. **Save Your Score**: Enter your name to appear on the leaderboard
+7. **Play Again**: Challenge yourself to beat your previous score!
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/c9f94c7b-0696-4c3b-b571-6a7697a61560) and start prompting.
+## 🎯 Scoring System
 
-Changes made via Lovable will be committed automatically to this repo.
+- ✅ **Correct Answer**: +1 point
+- ❌ **Incorrect Answer**: 0 points
+- ⏰ **Time Up**: 0 points (automatically moves to next question)
 
-**Use your preferred IDE**
+## 🎨 Design Highlights
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+- **Purple-to-Blue Gradient**: Modern, energetic color scheme
+- **Real-time Timer**: Visual countdown with color-coded warnings
+- **Animated Feedback**: Shake effect for wrong answers, glow for correct ones
+- **Confetti Celebration**: Special effects for excellent performance (80%+ accuracy)
+- **Progress Tracking**: Always know which question you're on
+- **Category Badges**: See the topic of each question
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+## 🛠️ Technical Features
 
-Follow these steps:
+### Built With
+- **React 18**: Modern React with hooks
+- **TypeScript**: Type-safe code for better development experience
+- **Tailwind CSS**: Utility-first styling with custom design system
+- **shadcn/ui**: Beautiful, accessible component library
+- **Lucide Icons**: Clean, consistent iconography
+- **Sonner**: Elegant toast notifications
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+### Design System
+- Semantic color tokens (HSL-based)
+- Custom gradients and shadows
+- Smooth animations and transitions
+- Responsive breakpoints
+- Dark mode support (inherited from theme)
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+### Error Handling
+- ✅ Graceful handling of missing questions
+- ✅ Toast notifications for all important events
+- ✅ Fallback states for loading and errors
+- ✅ Type-safe question data validation
 
-# Step 3: Install the necessary dependencies.
-npm i
+## 📁 Project Structure
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+```
+src/
+├── components/
+│   ├── QuizCard.tsx       # Main quiz question display
+│   ├── QuizOption.tsx     # Individual answer option
+│   ├── ScoreScreen.tsx    # Final results and leaderboard
+│   ├── Timer.tsx          # Countdown timer component
+│   └── ui/                # shadcn components
+├── data/
+│   └── questions.json     # Quiz questions database
+├── types/
+│   └── quiz.ts           # TypeScript interfaces
+├── pages/
+│   └── Index.tsx         # Main game page
+└── index.css             # Design system and global styles
+```
+
+## 🎯 Adding Your Own Questions
+
+Edit `src/data/questions.json` to add more questions:
+
+```json
+{
+  "id": 11,
+  "question": "Your question here?",
+  "options": ["Option A", "Option B", "Option C", "Option D"],
+  "correctAnswer": 2,
+  "category": "Your Category",
+  "timeLimit": 15
+}
+```
+
+**Note**: `correctAnswer` is 0-indexed (0 = first option, 1 = second, etc.)
+
+## 🌐 Connecting to an API
+
+To load questions from an API instead of the JSON file:
+
+1. Replace the `loadQuestions` function in `src/pages/Index.tsx`
+2. Use `fetch` or a library like `axios` to get questions
+3. Ensure the API returns data matching the `Question` interface in `src/types/quiz.ts`
+
+Example:
+```typescript
+const loadQuestions = async () => {
+  try {
+    const response = await fetch('https://your-api.com/questions');
+    const data = await response.json();
+    setQuestions(data);
+  } catch (error) {
+    toast.error("Failed to load questions");
+  }
+};
+```
+
+## 🎮 Optional Features Included
+
+- ✅ Timer for each question
+- ✅ Leaderboard system (localStorage-based)
+- ⚡ Instant feedback animations
+- 🎨 Responsive, beautiful UI
+- 🏆 Score tracking with statistics
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Node.js (v16 or higher)
+- npm or yarn
+
+### Installation
+
+1. Clone the repository:
+```bash
+git clone <your-repo-url>
+cd quiz-master
+```
+
+2. Install dependencies:
+```bash
+npm install
+```
+
+3. Start the development server:
+```bash
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+4. Open your browser to `http://localhost:8080`
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## 📦 Building for Production
 
-**Use GitHub Codespaces**
+```bash
+npm run build
+```
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+The built files will be in the `dist` directory.
 
-## What technologies are used for this project?
+## 🎨 Customization
 
-This project is built with:
+### Colors
+Edit `src/index.css` to customize the color scheme. All colors use HSL format and semantic tokens.
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+### Animations
+Modify animations in `tailwind.config.ts` under the `keyframes` and `animation` sections.
 
-## How can I deploy this project?
+### Question Categories
+Add new categories by including them in your questions and updating the UI as needed.
 
-Simply open [Lovable](https://lovable.dev/projects/c9f94c7b-0696-4c3b-b571-6a7697a61560) and click on Share -> Publish.
+## 📝 License
 
-## Can I connect a custom domain to my Lovable project?
+This project is open source and available under the MIT License.
 
-Yes, you can!
+## 🤝 Contributing
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+Contributions, issues, and feature requests are welcome! Feel free to check the issues page.
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+## ⭐ Show Your Support
+
+Give a ⭐️ if you like this project!
+
+---
+
+Built with ❤️ using React, TypeScript, and Tailwind CSS

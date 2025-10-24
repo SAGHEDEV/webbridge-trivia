@@ -1,42 +1,48 @@
 # Quiz Master - Dynamic Quiz Game
 
-A beautiful, interactive quiz game built with React, TypeScript, and Tailwind CSS. Test your knowledge across various topics with timed questions, instant feedback, and a competitive leaderboard!
+A beautiful, interactive quiz game built with React, TypeScript, and Tailwind CSS. Test your knowledge across various topics with customizable settings, timed questions, and instant feedback!
 
 ## 🎮 Features
 
+- **Customizable Quiz Settings**: Choose number of questions (5, 10, 15, 20) and time per question (10s, 15s, 30s, 60s)
 - **Dynamic Question Loading**: Questions loaded from JSON file (easily expandable to API)
 - **Timed Challenges**: Each question has a countdown timer with visual indicators
 - **Instant Feedback**: Immediate visual feedback for correct/incorrect answers
-- **Score Tracking**: Real-time score calculation and display
-- **Leaderboard System**: Save your scores and compete with others (localStorage-based)
+- **Score Tracking**: Real-time score calculation with detailed performance stats
 - **Beautiful Animations**: Smooth transitions, confetti effects, and interactive UI
-- **Responsive Design**: Works perfectly on desktop, tablet, and mobile devices
+- **Fully Responsive**: Optimized for mobile, tablet, and desktop screens
 - **Multiple Categories**: Questions span Geography, Science, Art, History, Mathematics, and Literature
 
 ## 🚀 How to Play
 
-1. **Start the Game**: Click "Start Quiz" on the welcome screen
-2. **Answer Questions**: Select your answer from the multiple-choice options
-3. **Beat the Clock**: Answer before the timer runs out (15-20 seconds per question)
-4. **Get Feedback**: Instantly see if your answer was correct or incorrect
-5. **View Your Score**: After completing all questions, see your total score and accuracy
-6. **Save Your Score**: Enter your name to appear on the leaderboard
-7. **Play Again**: Challenge yourself to beat your previous score!
+1. **Configure Your Quiz**: 
+   - Select how many questions you want (5, 10, 15, or 20)
+   - Choose your preferred time per question (10s, 15s, 30s, or 60s)
+2. **Start the Game**: Click "Start Quiz" to begin
+3. **Answer Questions**: Select your answer from the multiple-choice options
+4. **Beat the Clock**: Answer before the timer runs out
+5. **Get Feedback**: Instantly see if your answer was correct or incorrect
+6. **View Your Score**: After completing all questions, see your total score and accuracy percentage
+7. **Play Again**: Try different settings and improve your score!
 
 ## 🎯 Scoring System
 
 - ✅ **Correct Answer**: +1 point
-- ❌ **Incorrect Answer**: 0 points
+- ❌ **Incorrect Answer**: 0 points (no penalties)
 - ⏰ **Time Up**: 0 points (automatically moves to next question)
+- 📊 **Final Results**: See total correct answers, accuracy percentage, and total questions
+- 🎉 **Celebrate**: Confetti animation for 80%+ accuracy!
 
 ## 🎨 Design Highlights
 
 - **Purple-to-Blue Gradient**: Modern, energetic color scheme
-- **Real-time Timer**: Visual countdown with color-coded warnings
-- **Animated Feedback**: Shake effect for wrong answers, glow for correct ones
+- **Customizable Settings UI**: Intuitive buttons to select quiz parameters
+- **Real-time Timer**: Visual countdown with color-coded warnings (amber at 30%, red at 10%)
+- **Animated Feedback**: Shake effect for wrong answers, checkmarks for correct ones
 - **Confetti Celebration**: Special effects for excellent performance (80%+ accuracy)
 - **Progress Tracking**: Always know which question you're on
 - **Category Badges**: See the topic of each question
+- **Fully Responsive**: Adaptive layout, spacing, and font sizes for all devices
 
 ## 🛠️ Technical Features
 
@@ -67,8 +73,8 @@ A beautiful, interactive quiz game built with React, TypeScript, and Tailwind CS
 src/
 ├── components/
 │   ├── QuizCard.tsx       # Main quiz question display
-│   ├── QuizOption.tsx     # Individual answer option
-│   ├── ScoreScreen.tsx    # Final results and leaderboard
+│   ├── QuizOption.tsx     # Individual answer option (responsive)
+│   ├── ScoreScreen.tsx    # Final results with performance stats
 │   ├── Timer.tsx          # Countdown timer component
 │   └── ui/                # shadcn components
 ├── data/
@@ -76,7 +82,7 @@ src/
 ├── types/
 │   └── quiz.ts           # TypeScript interfaces
 ├── pages/
-│   └── Index.tsx         # Main game page
+│   └── Index.tsx         # Main game logic with settings
 └── index.css             # Design system and global styles
 ```
 
@@ -120,11 +126,12 @@ const loadQuestions = async () => {
 
 ## 🎮 Optional Features Included
 
-- ✅ Timer for each question
-- ✅ Leaderboard system (localStorage-based)
+- ✅ Customizable quiz settings (questions & time)
+- ✅ Timer for each question with visual warnings
 - ⚡ Instant feedback animations
-- 🎨 Responsive, beautiful UI
-- 🏆 Score tracking with statistics
+- 🎨 Fully responsive, beautiful UI
+- 🏆 Score tracking with detailed statistics
+- 🎉 Confetti celebration for high scores
 
 ## 🚀 Getting Started
 

@@ -71,12 +71,12 @@ export const QuizCard = ({
 
   return (
     <Card className="w-full max-w-3xl animate-scale-in">
-      <CardHeader className="space-y-4">
-        <div className="flex items-center justify-between">
-          <Badge variant="secondary" className="text-sm">
+      <CardHeader className="space-y-3 sm:space-y-4">
+        <div className="flex items-center justify-between flex-wrap gap-2">
+          <Badge variant="secondary" className="text-xs sm:text-sm">
             {question.category}
           </Badge>
-          <span className="text-sm text-muted-foreground">
+          <span className="text-xs sm:text-sm text-muted-foreground">
             Question {questionNumber} of {totalQuestions}
           </span>
         </div>
@@ -85,12 +85,12 @@ export const QuizCard = ({
           timeLimit={question.timeLimit}
           onTimeUp={handleTimeUp}
         />
-        <CardTitle className="text-2xl leading-tight">
+        <CardTitle className="text-xl sm:text-2xl leading-tight">
           {question.question}
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
-        <div className="grid gap-3">
+        <div className="grid gap-2 sm:gap-3">
           {question.options.map((option, index) => (
             <QuizOption
               key={index}
@@ -113,7 +113,7 @@ export const QuizCard = ({
         </div>
         {!isAnswered && (
           <Button
-            className="w-full mt-6"
+            className="w-full mt-4 sm:mt-6"
             size="lg"
             onClick={handleSubmit}
             disabled={selectedAnswer === null}

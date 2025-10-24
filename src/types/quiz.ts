@@ -14,10 +14,3 @@ export interface QuizState {
   isComplete: boolean;
   timeRemaining: number;
 }
-
-export interface LeaderboardEntry {
-  name: string;
-  score: number;
-  date: string;
-  questionsAnswered: number;
-}
